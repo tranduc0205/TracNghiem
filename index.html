@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Giữa Kỳ 2026 — Sáng Tạo & Khởi Nghiệp Kỹ Thuật (100 Câu)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #3b82f6;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --green-bg: #dcfce7;
+      --green-border: #16a34a;
+      --green-text: #14532d;
+      --red-bg: #fee2e2;
+      --red-border: #dc2626;
+      --red-text: #7f1d1d;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #fff;
+      padding: 18px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #dbeafe;
+      margin-bottom: 12px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+    }
+    .btn:hover { background: rgba(255,255,255,0.28); }
+    .btn.active {
+      background: #fff;
+      color: var(--primary);
+    }
+    .btn-reset {
+      background: #ef4444;
+      color: #fff;
+      margin-left: auto;
+    }
+    .btn-reset:hover { background: #dc2626; }
+    .search-box {
+      flex: 1;
+      min-width: 180px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.88rem;
+      outline: none;
+    }
+    .stats-bar {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .badge-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .badge.ok { color: #15803d; border-color: #86efac; background: #f0fdf4; }
+    .badge.err { color: #b91c1c; border-color: #fca5a5; background: #fef2f2; }
+
+    .nav-grid-wrap {
+      max-width: 960px;
+      margin: 10px auto 0;
+      padding: 0 16px;
+    }
+    .nav-toggle {
+      font-size: 0.84rem;
+      color: var(--primary);
+      background: #e0e7ff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+      gap: 5px;
+      background: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+    }
+    .nav-grid.open { display: grid; }
+    .nav-item {
+      text-align: center;
+      padding: 5px 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-item.done-ok { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .nav-item.done-err { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+    main {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .chapter-banner {
+      background: #dbeafe;
+      color: #1e3a8a;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 5px solid #1e3a8a;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      scroll-margin-top: 135px;
+    }
+    .q-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #0f172a;
+    }
+    .q-num {
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 9px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      line-height: 1.4;
+    }
+    .opt-btn:hover {
+      border-color: var(--primary-light);
+      background: #eff6ff;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+    .tip-box {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      font-size: 0.88rem;
+      display: none;
+    }
+    .tip-box.show { display: block; }
+    .tip-box strong { color: #92400e; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Ngân Hàng 100 Câu Trắc Nghiệm — Sáng Tạo &amp; Khởi Nghiệp Kỹ Thuật (2026)</h1>
+      <div class="subtitle">Thứ tự chuẩn 1 → 100 (Chưa đảo câu) • Chế độ Luyện tập phản xạ &amp; Xem đáp án mẹo</div>
+      <div class="toolbar">
+        <button class="btn active" id="modePractice" onclick="setMode('practice')">Chế độ Tự luyện (Bấm chọn)</button>
+        <button class="btn" id="modeStudy" onclick="setMode('study')">Chế độ Học thuộc (Hiện sẵn đáp án)</button>
+        <button class="btn" id="filterWrong" onclick="toggleWrongFilter()">Chỉ xem câu làm sai</button>
+        <input type="text" class="search-box" id="searchInput" placeholder="Tìm nhanh từ khóa (VD: SCAMPER, BEP, RACI...)" oninput="render()" />
+        <button class="btn btn-reset" onclick="resetProgress()">Làm lại từ đầu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stats-bar">
+    <div class="badge-group">
+      <span class="badge" id="statTotal">Tổng: 100 câu</span>
+      <span class="badge ok" id="statCorrect">Đúng: 0</span>
+      <span class="badge err" id="statWrong">Sai: 0</span>
+    </div>
+    <div>Mẹo: Bấm vào đáp án để kiểm tra ngay &amp; hiện từ khóa ghi nhớ</div>
+  </div>
+
+  <div class="nav-grid-wrap">
+    <button class="nav-toggle" onclick="document.getElementById('navGrid').classList.toggle('open')">
+      ☰ Bảng nhảy nhanh Câu 1 – 100 (Ẩn/Hiện)
+    </button>
+    <div class="nav-grid" id="navGrid"></div>
+  </div>
+
+  <main id="quizContainer"></main>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "q": "Theo bài giảng học phần, một ý tưởng hoặc sản phẩm được coi là 'sáng tạo' khi hội tụ đầy đủ 3 yếu tố cốt lõi nào?", "opts": ["A. Phức tạp, Độc đáo và Chi phí thấp", "B. Độc đáo, Hiện đại và Tự động hóa hoàn toàn", "C. Mới mẻ, Đơn giản và Quy mô lớn", "D. Mới mẻ, Độc đáo và Có giá trị"], "ans": 3, "tip": "3 yếu tố cốt lõi của Sáng tạo: Mới mẻ, Độc đáo và Có giá trị."}, {"id": 2, "q": "Hình thức sáng tạo nâng cấp, cải thiện sản phẩm, dịch vụ hay quy trình hiện có nhằm gia tăng giá trị cho người sử dụng được gọi là gì?", "opts": ["A. Sáng tạo cải tiến (Incremental Creativity)", "B. Sáng tạo mô phỏng hoàn toàn", "C. Sáng tạo cá nhân độc lập", "D. Sáng tạo đột phá (Disruptive Creativity)"], "ans": 0, "tip": "Sáng tạo cải tiến (Incremental) = Nâng cấp, cải thiện sản phẩm/dịch vụ hiện có."}, {"id": 3, "q": "Điểm khác biệt bản chất giữa 'Sáng tạo đột phá' và 'Sáng tạo cải tiến' là gì?", "opts": ["A. Sáng tạo đột phá tạo ra sản phẩm/mô hình kinh doanh hoàn toàn mới, thay đổi cách thị trường vận hành", "B. Sáng tạo đột phá chỉ tập trung vào giảm chi phí linh kiện mà không thay đổi tính năng", "C. Sáng tạo đột phá có rủi ro thấp hơn vì dựa trên nền tảng công nghệ đã thuần thục", "D. Sáng tạo đột phá không cần nghiên cứu R&D và triển khai nhanh hơn"], "ans": 0, "tip": "Sáng tạo đột phá (Disruptive) tạo ra sản phẩm/mô hình hoàn toàn mới, thay đổi cách thị trường vận hành."}, {"id": 4, "q": "Nguồn gốc hình thành ý tưởng sáng tạo được phân loại thành hai nhóm nào?", "opts": ["A. Sáng tạo ngắn hạn và Sáng tạo dài hạn", "B. Sáng tạo lý thuyết và Sáng tạo thực hành", "C. Sáng tạo cá nhân và Sáng tạo nhóm / tổ chức", "D. Sáng tạo kỹ thuật và Sáng tạo thương mại"], "ans": 2, "tip": "Nguồn gốc ý tưởng gồm 2 nhóm: Sáng tạo cá nhân và Sáng tạo nhóm / tổ chức."}, {"id": 5, "q": "Đặc điểm cốt lõi của mô hình Khởi nghiệp theo kiểu truyền thống trong ngành kỹ thuật là gì?", "opts": ["A. Đòi hỏi vốn đầu tư R&D cực lớn và chấp nhận rủi ro thất bại cao", "B. Chỉ tập trung vào mở rộng quy mô toàn cầu qua ứng dụng di động", "C. Bắt buộc tạo ra công nghệ lõi độc quyền hoàn toàn mới", "D. Sản phẩm/dịch vụ đã tồn tại trên thị trường, rủi ro công nghệ thấp, triển khai nhanh"], "ans": 3, "tip": "Khởi nghiệp truyền thống: Sản phẩm/dịch vụ đã tồn tại, rủi ro công nghệ thấp, triển khai nhanh."}, {"id": 6, "q": "Điểm khác biệt quan trọng nhất giữa Khởi nghiệp đổi mới sáng tạo (Startup Innovation) và Khởi nghiệp truyền thống là gì?", "opts": ["A. Khởi nghiệp đổi mới sáng tạo chỉ áp dụng cho hộ kinh doanh cá thể quy mô nhỏ", "B. Khởi nghiệp đổi mới sáng tạo không cần R&D và có độ an toàn tài chính tuyệt đối", "C. Khởi nghiệp đổi mới sáng tạo dựa trên công nghệ tiên tiến/giải pháp mới, đòi hỏi R&D và có khả năng tăng trưởng quy mô cực nhanh", "D. Khởi nghiệp đổi mới sáng tạo loại bỏ hoàn toàn yếu tố chấp nhận rủi ro"], "ans": 2, "tip": "Startup Innovation: Công nghệ tiên tiến/giải pháp mới + đòi hỏi R&D + tăng trưởng quy mô cực nhanh."}, {"id": 7, "q": "Trong mô hình Khởi nghiệp xã hội (Social Entrepreneurship), đâu là hai mục tiêu song hành bắt buộc?", "opts": ["A. Chiêu thị truyền hình quy mô lớn và Tự động hóa toàn bộ nhà máy", "B. Tối đa hóa lợi nhuận cho cổ đông và Mở rộng thị trường quốc tế", "C. Giải quyết vấn đề xã hội/môi trường cụ thể và Bền vững về mặt tài chính", "D. Cung cấp sản phẩm miễn phí 100% và Phụ thuộc hoàn toàn vào ngân sách nhà nước"], "ans": 2, "tip": "Khởi nghiệp xã hội = Giải quyết vấn đề xã hội/môi trường + Bền vững về mặt tài chính."}, {"id": 8, "q": "Hoạt động sáng tạo và đổi mới được thực hiện bởi nhân viên hoặc nhóm nhân viên trong một công ty sẵn có nhằm phát triển dự án mới được gọi là gì?", "opts": ["A. Khởi nghiệp trong nội bộ doanh nghiệp (Intrapreneurship)", "B. Khởi nghiệp xã hội phi lợi nhuận", "C. Khởi nghiệp nhượng quyền (Franchising)", "D. Khởi nghiệp truyền thống cá thể"], "ans": 0, "tip": "Intrapreneurship = Khởi nghiệp trong nội bộ doanh nghiệp sẵn có."}, {"id": 9, "q": "Tại sao mô hình Khởi nghiệp trong nội bộ doanh nghiệp (Intrapreneurship) lại có rủi ro thất bại tài chính thấp hơn khởi nghiệp độc lập?", "opts": ["A. Vì dự án không cần thử nghiệm thực tế trước khi bán ra thị trường", "B. Nhờ tận dụng được hạ tầng, công nghệ, nguồn lực tài chính và uy tín sẵn có của tập đoàn", "C. Vì nhân viên không cần tuân thủ bất kỳ quy định pháp lý nào", "D. Vì dự án luôn được độc quyền 100% trên thị trường mà không có đối thủ"], "ans": 1, "tip": "Rủi ro thấp nhờ tận dụng hạ tầng, công nghệ, tài chính và uy tín sẵn có của tập đoàn."}, {"id": 10, "q": "Trong kỷ nguyên Công nghiệp 4.0, xu hướng 'Hợp tác mở (Open Innovation)' đem lại lợi ích chính nào cho các startup kỹ thuật?", "opts": ["A. Thay thế toàn bộ chi phí sản xuất linh kiện cứng", "B. Bảo mật tuyệt đối 100% mã nguồn mà không cần trao đổi với đối tác", "C. Chia sẻ tri thức/công nghệ, rút ngắn thời gian R&D và giảm rủi ro phát triển sản phẩm", "D. Loại bỏ hoàn toàn vai trò của kỹ sư R&D trong doanh nghiệp"], "ans": 2, "tip": "Open Innovation giúp chia sẻ tri thức/công nghệ, rút ngắn thời gian R&D và giảm rủi ro."}, {"id": 11, "q": "Khái niệm 'Đổi mới sáng tạo bền vững' trong ngành Điện - Điện tử và Tự động hóa hướng tới mục tiêu chính nào?", "opts": ["A. Bỏ qua các tiêu chuẩn an toàn môi trường để hạ giá thành tối đa", "B. Tối ưu hiệu suất, tiết kiệm năng lượng, giảm phát thải carbon và sử dụng vật liệu thân thiện môi trường", "C. Giảm độ bền thiết bị để kích thích người dùng mua sản phẩm mới liên tục", "D. Tăng lượng điện tiêu thụ để tối đa hóa công suất đầu ra"], "ans": 1, "tip": "Đổi mới bền vững = Tối ưu hiệu suất, tiết kiệm năng lượng, giảm phát thải carbon, vật liệu thân thiện."}, {"id": 12, "q": "Khi phân tích các yếu tố ảnh hưởng đến khởi nghiệp của kỹ sư, yếu tố nào thuộc về 'Nền tảng bên trong / Cốt lõi cá nhân' giữ vai trò 'nền móng' để tạo ra sản phẩm thực tiễn?", "opts": ["A. Văn hóa đổi mới của các tập đoàn đối thủ", "B. Hành lang pháp lý và chính sách thuế", "C. Kiến thức và kỹ năng chuyên môn cứng", "D. Mạng lưới nhà đầu tư thiên thần"], "ans": 2, "tip": "Nền móng bên trong của kỹ sư là Kiến thức và kỹ năng chuyên môn cứng."}, {"id": 13, "q": "Trong nhóm yếu tố cá nhân của kỹ sư khởi nghiệp, bộ kỹ năng nào giúp tổ chức dự án, quản lý tài chính và nhân sự hiệu quả?", "opts": ["A. Kỹ năng mềm và Quản trị dự án", "B. Kỹ năng vận hành máy gia công CNC", "C. Kỹ năng lập trình vi điều khiển chuyên sâu", "D. Kỹ năng thiết kế mạch in PCB 4 lớp"], "ans": 0, "tip": "Tổ chức dự án, quản lý tài chính và nhân sự cần Kỹ năng mềm và Quản trị dự án."}, {"id": 14, "q": "Tâm lý học khởi nghiệp chỉ ra rằng phẩm chất cá nhân nào giúp người kỹ sư không bỏ cuộc khi phiên bản thử nghiệm đầu tiên bị lỗi hay va chạm?", "opts": ["A. Tư duy tranh luận dựa trên cảm tính cá nhân", "B. Tham vọng hoàn thành dự án trong 24 giờ", "C. Sự cẩn trọng tuyệt đối không bao giờ chấp nhận rủi ro", "D. Sự kiên nhẫn và khả năng chịu đựng rủi ro / thất bại"], "ans": 3, "tip": "Không bỏ cuộc khi bản thử nghiệm lỗi = Sự kiên nhẫn và khả năng chịu đựng rủi ro / thất bại."}, {"id": 15, "q": "Trong các yếu tố môi trường ảnh hưởng đến dự án kỹ thuật, 'Thị trường và nhu cầu khách hàng' đóng vai trò gì?", "opts": ["A. Là yếu tố cố định không bao giờ biến động theo thời gian", "B. Là cơ quan cấp bằng sáng chế độc quyền cho giải pháp", "C. Là nơi cung cấp thiết bị phòng lab miễn phí cho sinh viên", "D. Là nơi kiểm chứng thực tế xem giải pháp kỹ thuật có đáp ứng đúng 'nỗi đau' và người dùng có sẵn sàng chi trả hay không"], "ans": 3, "tip": "Thị trường kiểm chứng giải pháp có đáp ứng 'nỗi đau' và người dùng có sẵn sàng chi trả không."}, {"id": 16, "q": "Yếu tố môi trường nào quy định về Bảo hộ sáng chế, Bảo hộ thiết kế mạch và Tiêu chuẩn an toàn điện chuyên ngành?", "opts": ["A. Chính sách và Pháp luật (Hành lang pháp lý)", "B. Văn hóa doanh nghiệp nội bộ", "C. Mạng lưới bạn bè đồng nghiệp", "D. Xu hướng tiêu dùng thời trang"], "ans": 0, "tip": "Bảo hộ sáng chế, thiết kế mạch & tiêu chuẩn an toàn thuộc Chính sách và Pháp luật."}, {"id": 17, "q": "Mạng lưới và cộng đồng khởi nghiệp (Mentors, Nhà đầu tư, Viện nghiên cứu) mang lại lợi ích quan trọng nhất nào cho kỹ sư trẻ?", "opts": ["A. Cung cấp vốn, cố vấn chuyên môn, chia sẻ thiết bị phòng lab và mở ra cơ hội hợp tác thị trường", "B. Làm hộ toàn bộ đồ án và bài thuyết trình cho nhóm khởi nghiệp", "C. Đảm bảo 100% dự án sẽ thành công mà không cần thử nghiệm", "D. Thay thế hoàn toàn vai trò quản lý tài chính của nhóm"], "ans": 0, "tip": "Cộng đồng khởi nghiệp cung cấp vốn, cố vấn, chia sẻ thiết bị lab và mở cơ hội hợp tác."}, {"id": 18, "q": "Khi đánh giá yếu tố 'Tổ chức và Doanh nghiệp', môi trường làm việc như thế nào sẽ thúc đẩy mạnh mẽ nhất hoạt động khởi nghiệp nội bộ?", "opts": ["A. Môi trường phạt nặng tất cả các thử nghiệm thất bại", "B. Môi trường cắt giảm toàn bộ ngân sách R&D", "C. Môi trường cứng nhắc chỉ làm theo quy trình cũ không thay đổi", "D. Môi trường có văn hóa khuyến khích thử nghiệm, chấp nhận rủi ro và học hỏi từ thất bại"], "ans": 3, "tip": "Văn hóa khuyến khích thử nghiệm, chấp nhận rủi ro và học hỏi từ thất bại."}, {"id": 19, "q": "Đánh giá vai trò của yếu tố 'Công nghệ 4.0' (AI, IoT, Big Data) đối với các dự án khởi nghiệp kỹ thuật hiện đại, nhận định nào đúng nhất?", "opts": ["A. Công nghệ 4.0 chỉ phù hợp cho các công ty phần mềm, không có giá trị cho ngành Điện tử", "B. Công nghệ 4.0 làm tăng chi phí vận hành mà không mang lại giá trị thương mại", "C. Công nghệ là công cụ tạo ra giải pháp đột phá, tự động hóa vận hành và nâng cao lợi thế cạnh tranh", "D. Công nghệ 4.0 là yếu tố duy nhất quyết định thành công mà không cần quan tâm đến thị trường"], "ans": 2, "tip": "Công nghệ 4.0 là công cụ tạo giải pháp đột phá, tự động hóa và nâng cao lợi thế cạnh tranh."}, {"id": 20, "q": "Case study startup 'SolarHome' trong giáo trình là ví dụ điển hình cho lĩnh vực khởi nghiệp nào?", "opts": ["A. Lĩnh vực Phần mềm kế toán doanh nghiệp", "B. Lĩnh vực Năng lượng tái tạo (điện mặt trời nông thôn)", "C. Lĩnh vực Robot giao hàng tự động", "D. Lĩnh vực Thiết bị y tế cá nhân"], "ans": 1, "tip": "SolarHome = Lĩnh vực Năng lượng tái tạo (điện mặt trời nông thôn)."}, {"id": 21, "q": "Điểm nổi bật trong mô hình kinh doanh của startup 'SolarHome' giúp khách hàng nông thôn dễ tiếp cận sản phẩm là gì?", "opts": ["A. Bán sản phẩm với giá cực đắt và bắt buộc trả tiền mặt 100% ban đầu", "B. Yêu cầu khách hàng tự xây dựng nhà máy phát điện riêng", "C. Áp dụng mô hình cho thuê hoặc trả góp linh hoạt kết hợp pin mặt trời hiệu suất cao", "D. Chỉ bán cho các khu công nghiệp lớn tại thành phố"], "ans": 2, "tip": "SolarHome áp dụng mô hình cho thuê hoặc trả góp linh hoạt (Pay-As-You-Go)."}, {"id": 22, "q": "Startup 'RoboLogistics' phát triển dòng sản phẩm công nghệ nào để hỗ trợ vận chuyển nguyên liệu trong kho bãi nhà máy?", "opts": ["A. Robot tự hành (AGV) tích hợp AI tối ưu lộ trình", "B. Thiết bị định vị vệ tinh GPS cho xe tải đường dài", "C. Hệ thống tưới nước tự động bằng cảm biến độ ẩm", "D. Phần mềm quản lý nhân sự trực tuyến"], "ans": 0, "tip": "RoboLogistics = Robot tự hành (AGV) tích hợp AI tối ưu lộ trình trong kho."}, {"id": 23, "q": "Startup 'SecureMeet' thành công trong lĩnh vực CNTT & Truyền thông nhờ tập trung vào giải pháp thương mại nào?", "opts": ["A. Giải pháp hội nghị trực tuyến bảo mật cao đáp ứng tiêu chuẩn khắt khe của cơ quan nhà nước", "B. Mạng xã hội giải trí cho học sinh cấp 1", "C. Mạch sạc pin không dây cho điện thoại", "D. Ứng dụng đặt xe công nghệ giá rẻ"], "ans": 0, "tip": "SecureMeet = Giải pháp hội nghị trực tuyến bảo mật cao cho cơ quan nhà nước."}, {"id": 24, "q": "Rút ra bài học quan trọng nhất từ thành công của các startup kỹ thuật (SolarHome, RoboLogistics, SecureMeet), kết luận nào chính xác nhất?", "opts": ["A. Phải xuất phát từ việc giải quyết nhu cầu thực tiễn của thị trường, kết hợp công nghệ lõi và mô hình kinh doanh bền vững", "B. Chỉ cần có công nghệ phức tạp nhất là chắc chắn thành công", "C. Luôn giữ nguyên thiết kế ban đầu mà không cần cải tiến theo phản hồi người dùng", "D. Không cần gọi vốn hay hợp tác với bất kỳ đối tác nào"], "ans": 0, "tip": "Bài học cốt lõi: Xuất phát từ nhu cầu thực tiễn + công nghệ lõi + mô hình kinh doanh bền vững."}, {"id": 25, "q": "Đánh giá phương trình tạo giá trị khởi nghiệp: [Nguồn lực + Kiến thức/Kỹ năng] x Tư duy sáng tạo = Giá trị kinh doanh mới. Yếu tố nào đóng vai trò 'Bộ nhân / Động cơ'?", "opts": ["A. Bằng cấp chuyên môn", "B. Tư duy sáng tạo", "C. Nguồn lực tài chính ban đầu", "D. Cơ sở hạ tầng phòng lab"], "ans": 1, "tip": "Trong phép nhân, Tư duy sáng tạo đóng vai trò là 'Bộ nhân / Động cơ'."}, {"id": 26, "q": "Trong bản chất sáng tạo kỹ thuật, hai loại tư duy nền tảng song hành cùng nhau là gì?", "opts": ["A. Tư duy Lý thuyết và Tư duy Cảm tính", "B. Tư duy Sáng tạo (Creative Thinking) và Tư duy Phản biện (Critical Thinking)", "C. Tư duy Ghi nhớ và Tư duy Tranh luận", "D. Tư duy Rút gọn và Tư duy Sao chép"], "ans": 1, "tip": "Hai tư duy nền tảng: Tư duy Sáng tạo (Creative) và Tư duy Phản biện (Critical)."}, {"id": 27, "q": "Trong ẩn dụ hệ thống kỹ thuật, Tư duy Sáng tạo và Tư duy Phản biện lần lượt đóng vai trò tương ứng với những bộ phận nào?", "opts": ["A. Tư duy Sáng tạo là 'Vỏ hộp', Tư duy Phản biện là 'Nguồn điện'", "B. Tư duy Sáng tạo là 'Phanh xe', Tư duy Phản biện là 'Tay ga'", "C. Tư duy Sáng tạo là 'Ống xả', Tư duy Phản biện là 'Piston'", "D. Tư duy Sáng tạo là 'Động cơ / Cánh buồm', Tư duy Phản biện là 'Bánh lái / Cảm biến điều hướng'"], "ans": 3, "tip": "Sáng tạo = Động cơ / Cánh buồm; Phản biện = Bánh lái / Cảm biến điều hướng."}, {"id": 28, "q": "Điểm khác biệt căn bản giữa 'Tư duy Phản biện' và 'Ghi nhớ (Memorization)' là gì?", "opts": ["A. Tư duy Phản biện không cần dữ liệu khách quan", "B. Tư duy Phản biện phân tích, thẩm định và gọt giũa thông tin; Ghi nhớ chỉ tiếp nhận và lưu trữ thụ động", "C. Ghi nhớ giúp tạo ra ý tưởng mới, còn Tư duy Phản biện làm triệt tiêu ý tưởng", "D. Ghi nhớ là kỹ năng nâng cao nhất trong thiết kế kỹ thuật"], "ans": 1, "tip": "Phản biện = phân tích, thẩm định thông tin; Ghi nhớ = tiếp nhận, lưu trữ thụ động."}, {"id": 29, "q": "Tại sao 'Tranh luận (Arguing)' cảm tính lại khác biệt hoàn toàn với 'Tư duy Phản biện' trong kỹ thuật?", "opts": ["A. Tranh luận dựa trên cảm tính cá nhân mang tính thắng/thua; Phản biện dựa trên dữ liệu khách quan để tìm giải pháp tối ưu", "B. Tranh luận luôn dùng công thức toán học để chứng minh", "C. Tranh luận giúp tiết kiệm chi phí thử nghiệm nguyên mẫu", "D. Phản biện kỹ thuật chỉ tập trung chỉ trích cá nhân người đề xuất"], "ans": 0, "tip": "Tranh luận = cảm tính thắng/thua; Phản biện = dữ liệu khách quan tìm giải pháp tối ưu."}, {"id": 30, "q": "Khi sử dụng kỹ thuật phản biện 'Nếu... Thì sao? (What-if analysis)' trong chọn cảm biến cho môi trường nhà máy nhiều bụi/hơi nước, kết luận nào hợp lý?", "opts": ["A. Nếu dùng cảm biến hồng ngoại giá rẻ thì sẽ bị nhiễu do bụi/hơi nước, nên chọn cảm biến kỹ thuật số chống nhiễu dù chi phí cao hơn", "B. Chọn cảm biến rẻ nhất bất chấp điều kiện môi trường để tiết kiệm vốn", "C. Không lắp cảm biến để tránh nguy cơ hỏng hóc", "D. Thay cảm biến bằng công tắc cơ học vận hành thủ công"], "ans": 0, "tip": "Môi trường bụi/hơi nước làm nhiễu hồng ngoại → Chọn cảm biến kỹ thuật số chống nhiễu."}, {"id": 31, "q": "Phương pháp Động não (Brainstorming) được định nghĩa là gì?", "opts": ["A. Quy trình tính toán chi phí linh kiện chi tiết cho mạch điện", "B. Phương pháp tạo ra số lượng ý tưởng tối đa trong thời gian ngắn mà không phán xét ban đầu", "C. Bài kiểm tra đánh giá năng lực lập trình cá nhân", "D. Hoạt động vẽ bản vẽ kỹ thuật CAD 3D"], "ans": 1, "tip": "Brainstorming = Tạo số lượng ý tưởng tối đa trong thời gian ngắn mà không phán xét ban đầu."}, {"id": 32, "q": "Nguyên tắc cốt lõi số 1 của Brainstorming phải tuân thủ nghiêm ngặt trong giai đoạn nảy sinh ý tưởng là gì?", "opts": ["A. Tuyệt đối KHÔNG phê phán / phán xét bất kỳ ý tưởng nào", "B. Giới hạn mỗi thành viên chỉ được đề xuất tối đa 1 ý tưởng", "C. Chỉ phê duyệt các ý tưởng có chi phí dưới 100.000 VNĐ", "D. Bắt buộc thảo luận phản biện ngay khi 1 ý tưởng vừa đưa ra"], "ans": 0, "tip": "Nguyên tắc số 1 của Brainstorming: Tuyệt đối KHÔNG phê phán / phán xét ý tưởng."}, {"id": 33, "q": "Nguyên tắc 'Ưu tiên số lượng' trong Brainstorming dựa trên cơ sở khoa học nào?", "opts": ["A. Loại bỏ ngay các ý tưởng táo bạo vì không thực tế", "B. Số lượng ý tưởng càng ít thì chất lượng càng cao", "C. Ý tưởng đầu tiên luôn là ý tưởng hoàn hảo nhất", "D. Tập trung sinh ra số lượng giải pháp tối đa trước, việc lọc và đánh giá kỹ thuật sẽ thực hiện ở bước sau"], "ans": 3, "tip": "Ưu tiên số lượng: Sinh ra tối đa giải pháp trước, lọc và đánh giá kỹ thuật ở bước sau."}, {"id": 34, "q": "Biến thể Brainstorming nào thực hiện bằng cách viết ý tưởng ra thẻ giấy rồi luân chuyển trong nhóm?", "opts": ["A. Round-Robin", "B. Silent Brainstorming", "C. Brainwriting", "D. Online Whiteboard Tools"], "ans": 2, "tip": "Brainwriting = Viết ý tưởng ra thẻ giấy rồi luân chuyển trong nhóm."}, {"id": 35, "q": "Hình thức 'Silent Brainstorming (Động não im lặng)' đặc biệt phù hợp với đối tượng thành viên nào trong team?", "opts": ["A. Các nhà đầu tư thiên thần", "B. Nhóm trưởng phụ trách thuyết trình gọi vốn", "C. Thành viên có tính cách hướng nội hoặc hay e ngại phát biểu trước đám đông", "D. Giảng viên phản biện hội đồng"], "ans": 2, "tip": "Silent Brainstorming phù hợp với thành viên hướng nội hoặc hay e ngại phát biểu."}, {"id": 36, "q": "Trong kỹ thuật SCAMPER, chữ cái 'S' đại diện cho thủ thuật sáng tạo nào?", "opts": ["A. Scale (Mở rộng)", "B. Substitute (Thay thế)", "C. System (Hệ thống)", "D. Software (Phần mềm)"], "ans": 1, "tip": "Chữ S trong SCAMPER = Substitute (Thay thế)."}, {"id": 37, "q": "Hành động 'Đổi vỏ hộp thiết bị từ nhựa thường sang nhựa phân hủy sinh học để giảm trọng lượng và tối ưu chi phí' áp dụng thủ thuật SCAMPER nào?", "opts": ["A. Substitute (Thay thế vật liệu / công nghệ)", "B. Reverse (Đảo ngược)", "C. Eliminate (Loại bỏ)", "D. Combine (Kết hợp)"], "ans": 0, "tip": "Đổi vật liệu vỏ hộp = Substitute (Thay thế vật liệu / công nghệ)."}, {"id": 38, "q": "Thủ thuật 'Combine (Kết hợp)' trong SCAMPER được thể hiện qua ví dụ kỹ thuật nào sau đây?", "opts": ["A. Dùng cảm biến gia tốc điện thoại để đo rung động máy công nghiệp", "B. Tích hợp cảm biến nhiệt độ và cảm biến độ ẩm vào chung một module IoT", "C. Chỉnh góc vát cánh quạt tản nhiệt để giảm tiếng ồn", "D. Bỏ cổng sạc vật lý để thay bằng sạc không dây"], "ans": 1, "tip": "Combine (Kết hợp) = Tích hợp cảm biến nhiệt độ + độ ẩm vào chung 1 module IoT."}, {"id": 39, "q": "Thủ thuật 'Adapt (Thích nghi)' trong SCAMPER được ứng dụng đúng trong trường hợp nào?", "opts": ["A. Bỏ hoàn toàn màn hình hiển thị LCD", "B. Thay thế vi điều khiển 8-bit bằng vi điều khiển 32-bit", "C. Đảo ngược trình tự lắp ráp mạch điện", "D. Biến mô-đun pin mặt trời cố định thành trạm sạc di động dự phòng cho phượt thủ"], "ans": 3, "tip": "Adapt (Thích nghi) = Biến pin mặt trời cố định thành trạm sạc di động cho phượt thủ."}, {"id": 40, "q": "Thủ thuật 'Put to Other Use (Sử dụng vào mục đích khác)' trong SCAMPER thể hiện qua hành động nào?", "opts": ["A. Thay thế linh kiện điện trở bằng tụ điện", "B. Giảm kích thước khung xe robot", "C. Tích hợp thêm loa cảnh báo vào mạch báo cháy", "D. Lấy cảm biến gia tốc trong điện thoại thông minh để giám sát độ rung lệch trục của máy công nghiệp"], "ans": 3, "tip": "Put to Other Use = Lấy cảm biến gia tốc điện thoại để đo rung máy công nghiệp."}, {"id": 41, "q": "Hành động 'Loại bỏ hoàn toàn cổng cắm vật lý để tăng độ tin cậy và chống nước cho thiết bị IoT' là áp dụng thủ thuật SCAMPER nào?", "opts": ["A. Substitute (Thay thế)", "B. Modify (Chỉnh sửa)", "C. Eliminate (Loại bỏ chi tiết thừa)", "D. Reverse (Đảo ngược)"], "ans": 2, "tip": "Bỏ hoàn toàn cổng cắm vật lý = Eliminate (Loại bỏ chi tiết thừa)."}, {"id": 42, "q": "Thủ thuật 'Reverse (Đảo ngược)' trong SCAMPER áp dụng trong quy trình sản xuất kỹ thuật như thế nào?", "opts": ["A. Đảo ngược trình tự: Kiểm tra đo đạc thông số linh kiện trước khi lắp ráp thay vì test sản phẩm cuối", "B. Bỏ qua bước kiểm tra chất lượng linh kiện đầu vào", "C. Thay thế dòng điện một chiều thành dòng điện xoay chiều", "D. Đổi chiều quay của động cơ bước"], "ans": 0, "tip": "Reverse (Đảo ngược) = Đảo trình tự kiểm tra thông số linh kiện trước khi lắp ráp."}, {"id": 43, "q": "Sơ đồ tư duy (Mind Map) ứng dụng trong thực chiến kỹ thuật KHÔNG dùng cho mục đích nào sau đây?", "opts": ["A. Lập kế hoạch nghiên cứu và thí nghiệm", "B. Bóc tách yêu cầu chức năng và phân tích thiết kế", "C. Tự động biên dịch mã nguồn C/C++ sang ngôn ngữ máy", "D. Quản lý dự án và phân công nhiệm vụ"], "ans": 2, "tip": "Bẫy câu KHÔNG: Mind Map không thể tự động biên dịch mã nguồn C/C++."}, {"id": 44, "q": "Trong hành trình từ tư duy trừu tượng đến sản phẩm thực tế, phần mềm CAD (Computer-Aided Design) giữ vai trò trung gian gì?", "opts": ["A. Tự động gọi vốn từ nhà đầu tư", "B. Số hóa bản vẽ 2D/3D, tích hợp thuộc tính vật liệu, tải trọng và ràng buộc hình học trước khi mô phỏng", "C. Thay thế hoàn toàn bước thử nghiệm người dùng", "D. Tính toán điểm hòa vốn tài chính tài khoản ngân hàng"], "ans": 1, "tip": "CAD giúp số hóa bản vẽ 2D/3D, tích hợp vật liệu, tải trọng trước khi mô phỏng."}, {"id": 45, "q": "Quy trình Tư duy Thiết kế (Design Thinking) bao gồm 5 giai đoạn theo thứ tự chuẩn nào?", "opts": ["A. Nảy sinh ý tưởng → Thiết kế CAD → Bán hàng → Kiểm thử → Thấu hiểu", "B. Thấu hiểu (Empathize) → Xác định (Define) → Nảy sinh ý tưởng (Ideate) → Tạo nguyên mẫu (Prototype) → Kiểm thử (Test)", "C. Xác định → Kiểm thử → Thấu hiểu → Tạo nguyên mẫu → Nảy sinh ý tưởng", "D. Tạo nguyên mẫu → Thấu hiểu → Kiểm thử → Nảy sinh ý tưởng → Xác định"], "ans": 1, "tip": "Nhớ 5 chữ cái đầu T - X - N - T - K: Thấu hiểu → Xác định → Nảy sinh ý tưởng → Tạo nguyên mẫu → Kiểm thử."}, {"id": 46, "q": "Bản chất cốt lõi của Tư duy Thiết kế (Design Thinking) khác với tiếp thị truyền thống ở điểm nào?", "opts": ["A. Bỏ qua phản hồi phê bình của người dùng cuối", "B. Bắt đầu từ công nghệ có sẵn và ép buộc người dùng phải mua", "C. Bắt đầu từ khó khăn/nỗi đau thực tế của con người, triển khai vòng lặp thử nghiệm nhanh - sai sớm - sửa kịp thời", "D. Đầu tư 100% ngân sách sản xuất hàng loạt ngay phiên bản đầu"], "ans": 2, "tip": "Bắt đầu từ nỗi đau thực tế của con người + vòng lặp thử nghiệm nhanh - sai sớm - sửa kịp."}, {"id": 47, "q": "Trong giai đoạn 1 & 2 của Design Thinking (Thấu hiểu & Xác định), công cụ nào giúp nhóm tổng hợp cảm xúc người dùng và đưa ra tuyên bố vấn đề?", "opts": ["A. Bảng cân đối kế toán tài chính", "B. Ma trận ma sát linh kiện", "C. Bản đồ đồng cảm (Empathy Map) và Tuyên bố vấn đề (Problem Statement)", "D. Sơ đồ mạch nguyên lý Proteus"], "ans": 2, "tip": "Giai đoạn 1 & 2 dùng Bản đồ đồng cảm (Empathy Map) và Tuyên bố vấn đề (Problem Statement)."}, {"id": 48, "q": "Nguyên tắc quan trọng nhất khi làm Nguyên mẫu (Prototype) trong Design Thinking là gì?", "opts": ["A. Sử dụng vật liệu đắt tiền nhất để khẳng định đẳng cấp", "B. Chế tạo mô hình vật lý nhanh & rẻ để thu thập phản hồi người dùng sớm, tránh lãng phí chi phí làm khuôn đúc đắt đỏ ban đầu", "C. Phải hoàn thiện thẩm mỹ 100% cực kỳ tinh xảo trước khi cho người dùng chạm vào", "D. Bỏ qua bước kiểm thử người dùng và đưa thẳng lên dây chuyền"], "ans": 1, "tip": "Prototype = Chế tạo mô hình vật lý nhanh & rẻ để thu phản hồi sớm, tránh lãng phí làm khuôn."}, {"id": 49, "q": "Trong Workshop 5 bước đổi mới sáng tạo, bước 4 tiếp nối sau khi hoàn thành Mind Map là gì?", "opts": ["A. Đăng ký thành lập doanh nghiệp", "B. Thiết kế CAD Concept (vẽ mô hình 3D và mô phỏng vật lý)", "C. Tuyển dụng nhân sự marketing", "D. Thuyết trình gọi vốn 1 tỷ VNĐ"], "ans": 1, "tip": "Bước 4 tiếp nối sau Mind Map là Thiết kế CAD Concept (vẽ 3D và mô phỏng vật lý)."}, {"id": 50, "q": "Đánh giá Hệ sinh thái công cụ kỹ thuật hoàn chỉnh của Kỹ sư Đổi mới, sự kết hợp nào là chìa khóa tạo ra sản phẩm đột phá?", "opts": ["A. Chỉ cần ý tưởng trên giấy mà không cần kiểm chứng công nghệ", "B. Phụ thuộc 100% vào việc mua bản quyền thiết kế từ nước ngoài", "C. Chỉ cần công cụ CAD đắt tiền mà không cần tư duy sáng tạo", "D. Sự kết hợp hoàn hảo giữa Tư duy (Phần mềm não bộ: Brainstorming, SCAMPER, Mind Map) và Công nghệ (Công cụ phần cứng: CAD, Simulation, 3D Print)"], "ans": 3, "tip": "Kết hợp Tư duy (Brainstorming, SCAMPER, Mind Map) + Công nghệ (CAD, Simulation, 3D Print)."}, {"id": 51, "q": "Mô hình 'Bộ 3 trụ cột dự án khởi nghiệp kỹ thuật' bao gồm 3 thành tố bắt buộc nào?", "opts": ["A. Mua sắm máy CNC, Khảo sát địa hình, và Đăng ký mã số thuế", "B. Đăng ký nhượng quyền, Tuyển dụng nhân sự, và Quảng cáo TikTok", "C. Thiết kế mạch in, Lập trình vi điều khiển, và Gia công vỏ hộp", "D. Phân tích thị trường (3.1), Mô hình kinh doanh Canvas (3.2), và Kế hoạch tài chính (3.3)"], "ans": 3, "tip": "Bộ 3 trụ cột: Phân tích thị trường (3.1) + Mô hình Canvas (3.2) + Kế hoạch tài chính (3.3)."}, {"id": 52, "q": "Phân tích thị trường trả lời câu hỏi cốt lõi nào cho người kỹ sư?", "opts": ["A. Mạch in PCB nên dùng loại 2 lớp hay 4 lớp?", "B. Tần số dao động thạch anh của vi điều khiển là bao nhiêu MHz?", "C. Công ty nên đặt trụ sở ở quận nào để giá thuê rẻ nhất?", "D. Chúng ta đang chế tạo cỗ máy này cho ai, và họ có thực sự cần nó hay không?"], "ans": 3, "tip": "Phân tích thị trường: Chế tạo cỗ máy này cho ai và họ có thực sự cần nó không?"}, {"id": 53, "q": "Trong phân tích thị trường kỹ thuật, tư duy 'Market Pull (Tư duy khách hàng)' khác biệt với 'Tech Push (Tư duy kỹ thuật)' như thế nào?", "opts": ["A. Market Pull lấy người dùng làm trung tâm để chữa 'nỗi đau' thực tế; Tech Push cố nhồi nhét công nghệ cao rồi mới đi tìm người mua", "B. Market Pull cố nhồi nhét công nghệ phức tạp nhất vào sản phẩm", "C. Market Pull chỉ dành cho ngành nông nghiệp, không dùng cho kỹ thuật", "D. Tech Push luôn dẫn đến thành công 100% vì công nghệ cao luôn được yêu thích"], "ans": 0, "tip": "Market Pull = lấy người dùng làm trung tâm chữa 'nỗi đau'; Tech Push = nhồi nhét công nghệ."}, {"id": 54, "q": "Trong quy trình 4 bước phân tích thị trường, 'Khảo sát trực tiếp và phỏng vấn khách hàng tiềm năng' thuộc loại dữ liệu nào?", "opts": ["A. Dữ liệu giả định", "B. Dữ liệu sơ cấp (Primary Data)", "C. Dữ liệu thứ cấp (Secondary Data)", "D. Dữ liệu vi mô"], "ans": 1, "tip": "Khảo sát, phỏng vấn trực tiếp = Dữ liệu sơ cấp (Primary Data)."}, {"id": 55, "q": "Các báo cáo phân tích ngành, tạp chí khoa học kỹ thuật và dữ liệu thống kê từ Chính phủ thuộc loại dữ liệu nào?", "opts": ["A. Dữ liệu cảm tính", "B. Dữ liệu thứ cấp (Secondary Data)", "C. Dữ liệu sơ cấp (Primary Data)", "D. Dữ liệu nội bộ nhóm"], "ans": 1, "tip": "Báo cáo ngành, tạp chí khoa học, thống kê Chính phủ = Dữ liệu thứ cấp (Secondary Data)."}, {"id": 56, "q": "Khi sử dụng ma trận SWOT trong dự án kỹ thuật, yếu tố S (Strengths) và W (Weaknesses) thể hiện điều gì?", "opts": ["A. Giá bán linh kiện của nhà cung cấp", "B. Điểm mạnh và điểm yếu nội tại về công nghệ lõi và nguồn lực chế tạo của team", "C. Biến động tỷ giá hối đoái và chính sách thuế", "D. Cơ hội tăng trưởng thị trường và rào cản từ đối thủ bên ngoài"], "ans": 1, "tip": "S và W là điểm mạnh và điểm yếu nội tại về công nghệ lõi và nguồn lực của team."}, {"id": 57, "q": "Mô hình kinh doanh Canvas (BMC) do ai nghiên cứu và giới thiệu?", "opts": ["A. Alexander Osterwalder & Yves Pigneur", "B. Steve Jobs & Steve Wozniak", "C. Bill Gates & Paul Allen", "D. Elon Musk & Peter Thiel"], "ans": 0, "tip": "Tác giả BMC: Alexander Osterwalder & Yves Pigneur."}, {"id": 58, "q": "Mô hình kinh doanh Canvas (BMC) tiêu chuẩn bao gồm bao nhiêu khối cốt lõi?", "opts": ["A. 5 khối cốt lõi", "B. 9 khối cốt lõi", "C. 12 khối cốt lõi", "D. 7 khối cốt lõi"], "ans": 1, "tip": "Mô hình BMC tiêu chuẩn có 9 khối cốt lõi."}, {"id": 59, "q": "Mối quan hệ bắt buộc giữa khối 'Đề xuất giá trị (VP)' và khối 'Phân khúc khách hàng (CS)' trong BMC là gì?", "opts": ["A. VP càng nhiều tính năng phức tạp thì CS càng tự động mở rộng", "B. VP và CS hoàn toàn độc lập không có liên hệ", "C. CS quyết định 100% sơ đồ nguyên lý mạch của VP", "D. VP phải cung cấp giải pháp kỹ thuật giải quyết chính xác bài toán / nỗi đau của CS"], "ans": 3, "tip": "VP phải cung cấp giải pháp giải quyết chính xác bài toán / nỗi đau của CS."}, {"id": 60, "q": "Đối với một startup kỹ thuật (như dự án Giám sát năng lượng thông minh B2B), 'Kênh phân phối (CH)' chuẩn xác thường là gì?", "opts": ["A. Bán dạo tại các chợ truyền thống", "B. Phát tờ rơi ngẫu nhiên ngoài ngã tư", "C. Đăng bán trên các trang thương mại điện tử giá rẻ không bảo hành", "D. Bán trực tiếp B2B kết hợp đội ngũ hỗ trợ kỹ thuật chuyên sâu"], "ans": 3, "tip": "Dự án kỹ thuật B2B dùng kênh Bán trực tiếp B2B kết hợp hỗ trợ kỹ thuật chuyên sâu."}, {"id": 61, "q": "Trong khối 'Nguồn lực chính (KR)' của một startup công nghệ kỹ thuật, yếu tố nào tạo ra lợi thế cạnh tranh cốt lõi khó sao chép?", "opts": ["A. Số lượng bàn ghế trong văn phòng thuê", "B. Số lượng tài khoản mạng xã hội của nhóm", "C. Tên thương hiệu tự đặt chưa đăng ký bảo hộ", "D. Đội ngũ kỹ sư chuyên môn sâu, công nghệ lõi và Sở hữu trí tuệ (SHTT)"], "ans": 3, "tip": "Nguồn lực chính (KR) khó sao chép: Đội ngũ kỹ sư chuyên môn sâu, công nghệ lõi và SHTT."}, {"id": 62, "q": "Khối 'Hoạt động chính (KA)' của startup kỹ thuật tập trung vào các công việc trọng tâm nào?", "opts": ["A. Cho thuê lại văn phòng và chạy quảng cáo đại mass", "B. Nghiên cứu & Phát triển (R&D), Thiết kế hệ thống, Chế tạo nguyên mẫu và Thử nghiệm", "C. Mua bán cổ phiếu trên thị trường chứng khoán", "D. Tổ chức sự kiện âm nhạc định kỳ"], "ans": 1, "tip": "Hoạt động chính (KA) = R&D, Thiết kế hệ thống, Chế tạo nguyên mẫu và Thử nghiệm."}, {"id": 63, "q": "Để đảm bảo 'Dòng doanh thu (RS)' bền vững cho một dự án IoT kỹ thuật, chiến lược nguồn thu nào được khuyên dùng?", "opts": ["A. Chỉ bán phần cứng 1 lần duy nhất với giá vốn không lấy lãi", "B. Kết hợp bán thiết bị phần cứng ban đầu với phí đăng ký phần mềm / dịch vụ phân tích dữ liệu (SaaS / Phí định kỳ)", "C. Miễn phí phần cứng và thu tiền từ việc xem quảng cáo popup", "D. Thu phí tư vấn kỹ thuật nhưng không giao sản phẩm"], "ans": 1, "tip": "Dòng doanh thu bền vững IoT = Bán thiết bị phần cứng + Phí đăng ký phần mềm / SaaS định kỳ."}, {"id": 64, "q": "Trong kế hoạch tài chính, khoản chi phí R&D, mua sắm thiết bị lab, sản xuất mẫu thử ban đầu và đăng ký SHTT thuộc nhóm vốn nào?", "opts": ["A. Doanh thu gộp", "B. Vốn ban đầu (Vốn khởi động / Đầu tư một lần)", "C. Chi phí biến đổi trên từng đơn vị sản phẩm", "D. Chi phí vận hành cố định hàng tháng"], "ans": 1, "tip": "R&D, thiết bị lab, mẫu thử ban đầu, đăng ký SHTT = Vốn ban đầu (Vốn khởi động / Đầu tư 1 lần)."}, {"id": 65, "q": "Khái niệm Chi phí Cố định (FC - Fixed Costs) trong vận hành startup kỹ thuật được hiểu như thế nào?", "opts": ["A. Mức lợi nhuận thu được sau khi trừ thuế", "B. Chi phí cước vận chuyển giao hàng cho khách", "C. Các khoản chi phí bắt buộc phải trả hàng tháng (lương nhân sự, thuê văn phòng, thuê server) dù chưa bán được sản phẩm nào", "D. Chi phí mua linh kiện điện tử trực tiếp lắp ráp cho từng bộ sản phẩm"], "ans": 2, "tip": "FC = Chi phí bắt buộc trả hàng tháng (lương, thuê văn phòng, server) dù chưa bán được hàng."}, {"id": 66, "q": "Linh kiện điện tử, vỏ hộp nhựa, chi phí bao bì và phí giao hàng trực tiếp cho từng sản phẩm bán ra thuộc nhóm chi phí nào?", "opts": ["A. Chi phí Biến đổi (VC - Variable Costs)", "B. Vốn khởi động ban đầu", "C. Chi phí Cố định (FC - Fixed Costs)", "D. Chi phí chìm không thể hoàn lại"], "ans": 0, "tip": "Linh kiện, vỏ hộp, bao bì, ship từng sản phẩm = Chi phí Biến đổi (VC)."}, {"id": 67, "q": "Công thức tính 'Lợi nhuận gộp (Gross Profit)' của một đơn vị sản phẩm kỹ thuật là gì?", "opts": ["A. Lợi nhuận gộp = Chi phí cố định (FC) / Chi phí biến đổi (VC)", "B. Lợi nhuận gộp = Giá bán (P) + Chi phí cố định (FC)", "C. Lợi nhuận gộp = Doanh thu (Giá bán P) - Chi phí biến đổi đơn vị (VC)", "D. Lợi nhuận gộp = Tổng doanh thu - Chi phí cố định (FC)"], "ans": 2, "tip": "Lợi nhuận gộp đơn vị = Giá bán (P) - Chi phí biến đổi đơn vị (VC)."}, {"id": 68, "q": "Công thức tính 'Lợi nhuận ròng (Net Profit)' của toàn bộ doanh nghiệp khởi nghiệp là gì?", "opts": ["A. Lợi nhuận ròng = Chi phí biến đổi VC / Giá bán P", "B. Lợi nhuận ròng = Doanh thu x Chi phí Cố định FC", "C. Lợi nhuận ròng = Tổng doanh thu - (Tổng Chi phí Cố định FC + Tổng Chi phí Biến đổi VC)", "D. Lợi nhuận ròng = Giá bán P - Chi phí cố định FC"], "ans": 2, "tip": "Lợi nhuận ròng = Tổng doanh thu - (Tổng Chi phí Cố định FC + Tổng Chi phí Biến đổi VC)."}, {"id": 69, "q": "Định nghĩa chuẩn xác về Điểm hòa vốn (BEP - Break-Even Point) là gì?", "opts": ["A. Mức sản lượng bán ra mà tại đó Tổng doanh thu bằng Tổng chi phí (Doanh nghiệp không lãi và không lỗ)", "B. Số vốn tối đa gọi được từ các nhà đầu tư thiên thần", "C. Thời điểm doanh nghiệp bắt đầu nộp thuế thu nhập", "D. Mức sản lượng giúp đạt lợi nhuận gấp đôi vốn đầu tư ban đầu"], "ans": 0, "tip": "BEP = Mức sản lượng mà Tổng doanh thu bằng Tổng chi phí (không lãi, không lỗ)."}, {"id": 70, "q": "Công thức cốt lõi tính Điểm hòa vốn sản lượng (BEP) là công thức nào?", "opts": ["A. BEP = FC / (P - VC)", "B. BEP = FC x (P + VC)", "C. BEP = (P - VC) / FC", "D. BEP = VC / (P - FC)"], "ans": 0, "tip": "Nhớ FC luôn nằm trên tử số: BEP = FC / (P - VC)."}, {"id": 71, "q": "Bài toán thực tế: Một dự án Đèn thông minh KTX có Chi phí cố định FC = 40.000.000 VNĐ/tháng, Giá bán P = 3.000.000 VNĐ/bộ, Chi phí linh kiện VC = 2.000.000 VNĐ/bộ. Sản lượng hòa vốn BEP là bao nhiêu?", "opts": ["A. BEP = 80 bộ / tháng", "B. BEP = 20 bộ / tháng", "C. BEP = 40 bộ / tháng", "D. BEP = 13 bộ / tháng"], "ans": 2, "tip": "BEP = 40.000.000 / (3.000.000 - 2.000.000) = 40 bộ / tháng."}, {"id": 72, "q": "Ý nghĩa kinh tế của Biên lợi nhuận gộp (P - VC) đối với Điểm hòa vốn BEP là gì?", "opts": ["A. Biên lợi nhuận gộp không có ảnh hưởng gì đến sản lượng BEP", "B. Biên lợi nhuận gộp (P - VC) càng cao thì sản lượng hòa vốn BEP càng nhỏ, dự án càng nhanh đạt hòa vốn và giảm rủi ro", "C. Biên lợi nhuận gộp cao làm tăng nguy cơ phá sản", "D. Biên lợi nhuận gộp càng cao thì BEP càng tiến tới vô cùng"], "ans": 1, "tip": "Mẫu số (P - VC) càng cao thì phân số BEP càng nhỏ → nhanh đạt hòa vốn và giảm rủi ro."}, {"id": 73, "q": "Kênh huy động vốn nào xuất phát từ nguồn vốn tự có của cá nhân, gia đình và nhóm sáng lập?", "opts": ["A. Nhà đầu tư thiên thần (Angel Investor)", "B. Vay thế chấp ngân hàng thương mại", "C. Bootstrapping (Vốn tự có)", "D. Quỹ đầu tư mạo hiểm (Venture Capital)"], "ans": 2, "tip": "Bootstrapping = Nguồn vốn tự có của cá nhân, gia đình và nhóm sáng lập."}, {"id": 74, "q": "Các cá nhân giàu kinh nghiệm, sẵn sàng cấp vốn giai đoạn hạt giống cho các startup đổi mới sáng tạo để đổi lấy cổ phần được gọi là gì?", "opts": ["A. Quỹ bảo hiểm thất nghiệp", "B. Khách hàng B2B", "C. Nhà đầu tư thiên thần (Angel Investors)", "D. Ngân hàng chính sách xã hội"], "ans": 2, "tip": "Angel Investors = Cá nhân giàu kinh nghiệm cấp vốn hạt giống đổi lấy cổ phần."}, {"id": 75, "q": "Đánh giá vai trò của các Cuộc thi Khởi nghiệp sinh viên đối với các dự án kỹ thuật, kênh này mang lại giá trị lớn nhất nào?", "opts": ["A. Cung cấp nguồn vốn hạt giống không mất cổ phần, tiếp cận mạng lưới cố vấn chuyên gia và quảng bá thương hiệu rất tốt", "B. Thay thế hoàn toàn việc phải đăng ký kinh doanh pháp lý", "C. Đảm bảo chắc chắn sản phẩm được mua lại bởi các tập đoàn lớn", "D. Cung cấp miễn phí linh kiện sản xuất hàng loạt trong 10 năm"], "ans": 0, "tip": "Cuộc thi SV cung cấp vốn hạt giống KHÔNG mất cổ phần, tiếp cận cố vấn và quảng bá thương hiệu."}, {"id": 76, "q": "Khái niệm 'Bản thiết kế kỹ thuật sơ bộ' trong dự án khởi nghiệp là gì?", "opts": ["A. Bản vẽ chi tiết thi công hoàn chỉnh có đầy đủ kích thước và mã linh kiện chính xác 100%", "B. Tài liệu thể hiện ý tưởng dưới dạng giải pháp kỹ thuật khái quát có thể kiểm chứng, đóng vai trò bước trung gian giữa ý tưởng và nguyên mẫu (prototype)", "C. Báo cáo tài chính kiểm toán 3 năm liên tiếp của doanh nghiệp", "D. Bản hợp đồng kinh tế ký kết với nhà phân phối"], "ans": 1, "tip": "Bản thiết kế sơ bộ = Giải pháp kỹ thuật khái quát, trung gian giữa ý tưởng và nguyên mẫu (prototype)."}, {"id": 77, "q": "Trong quy trình 5 bước chuyển đổi ý tưởng thành bản thiết kế kỹ thuật sơ bộ, bước 2 liền sau bước xác định vấn đề là gì?", "opts": ["A. Mua sắm linh kiện đắt tiền nhất", "B. Đăng ký nhượng quyền thương mại", "C. Đi gọi vốn từ nhà đầu tư mạo hiểm", "D. Mô tả nguyên lý hoạt động của giải pháp (luồng chạy Input → Xử lý → Output)"], "ans": 3, "tip": "Bước 2 sau xác định vấn đề là Mô tả nguyên lý hoạt động (Input → Xử lý → Output)."}, {"id": 78, "q": "Khung kế hoạch triển khai Core-4 tiêu chuẩn cho một dự án khởi nghiệp kỹ thuật bao gồm 4 giai đoạn theo tiến độ thời gian chuẩn nào?", "opts": ["A. Chế tạo (3 tuần) → Thử nghiệm (2 tuần) → Thiết kế (2 tuần) → Hoàn thiện (1 tuần)", "B. Thiết kế (2 tuần) → Chế tạo (3 tuần) → Thử nghiệm (2 tuần) → Hoàn thiện (1 tuần)", "C. Hoàn thiện (1 tuần) → Thử nghiệm (2 tuần) → Chế tạo (3 tuần) → Thiết kế (2 tuần)", "D. Thử nghiệm (2 tuần) → Thiết kế (2 tuần) → Chế tạo (3 tuần) → Hoàn thiện (1 tuần)"], "ans": 1, "tip": "Nhớ dãy số 2 - 3 - 2 - 1: Thiết kế (2) → Chế tạo (3) → Thử nghiệm (2) → Hoàn thiện (1)."}, {"id": 79, "q": "Nguyên tắc ghép mảng chuyên môn nhân sự khi triển khai dự án kỹ thuật là gì?", "opts": ["A. Giao toàn bộ công việc cho nhóm trưởng thực hiện một mình", "B. Phân công ngẫu nhiên bằng cách bốc thăm không theo năng lực", "C. Tất cả các thành viên cùng tập trung làm duy nhất công việc hàn mạch", "D. Thành viên giỏi phần cứng làm mạch, thành viên mạnh phần mềm code logic, thành viên giao tiếp tốt chuẩn bị gọi vốn"], "ans": 3, "tip": "Ghép đúng sở trường: Giỏi phần cứng làm mạch, mạnh phần mềm code logic, giao tiếp tốt gọi vốn."}, {"id": 80, "q": "Công cụ quản lý tiến độ dự án thể hiện các công việc theo trục thời gian dạng biểu đồ thanh (bar chart) được gọi là gì?", "opts": ["A. Sơ đồ Gantt (Gantt Chart)", "B. Ma trận BCG", "C. Biểu đồ Ishikawa (Xương cá)", "D. Sơ đồ Pareto"], "ans": 0, "tip": "Biểu đồ thanh (bar chart) quản lý tiến độ = Sơ đồ Gantt (Gantt Chart)."}, {"id": 81, "q": "Trong ma trận phân quyền RACI, ký tự 'R' đại diện cho vai trò nào?", "opts": ["A. Accountable - Người chịu trách nhiệm cuối cùng", "B. Responsible - Người trực tiếp thực hiện công việc", "C. Informed - Người cần được thông báo", "D. Consulted - Người được tham khảo ý kiến"], "ans": 1, "tip": "R = Responsible (Ráp mạch / Người trực tiếp thực hiện công việc)."}, {"id": 82, "q": "Trong ma trận phân quyền RACI, ký tự 'A' đại diện cho vai trò nào?", "opts": ["A. Consulted - Khách hàng mua sản phẩm", "B. Informed - Người duyệt ngân sách", "C. Responsible - Người trực tiếp hàn mạch", "D. Accountable - Người chịu trách nhiệm cuối cùng / giám sát"], "ans": 3, "tip": "A = Accountable (Người chịu trách nhiệm cuối cùng / giám sát)."}, {"id": 83, "q": "Ký tự 'C' trong ma trận RACI chỉ đối tượng nào?", "opts": ["A. Customer - Khách hàng mua hàng", "B. Coder - Người viết mã lập trình", "C. Consulted - Người được tham khảo / cố vấn chuyên môn (ví dụ Giảng viên hướng dẫn)", "D. CEO - Giám đốc điều hành"], "ans": 2, "tip": "C = Consulted (Cố vấn chuyên môn / Người được tham khảo ý kiến, ví dụ GVHD)."}, {"id": 84, "q": "Ký tự 'I' trong ma trận RACI dành cho ai?", "opts": ["A. Instructor - Người giảng dạy", "B. Inspector - Thanh tra chất lượng", "C. Investor - Nhà đầu tư rót vốn", "D. Informed - Người cần được cập nhật/thông báo thông tin tiến độ"], "ans": 3, "tip": "I = Informed (Info / Người cần được cập nhật/thông báo tiến độ)."}, {"id": 85, "q": "Khái niệm 'Pitch Deck' trong khởi nghiệp được định nghĩa là gì?", "opts": ["A. Bảng mã nguồn chương trình lập trình Python", "B. Cuốn sách giáo trình kỹ thuật dày 300 trang", "C. Bản vẽ thiết kế sơ đồ nguyên lý mạch in Proteus", "D. Tập hợp các slide ngắn gọn (thường 10-15 slide) giới thiệu toàn diện về dự án để thuyết phục nhà đầu tư"], "ans": 3, "tip": "Pitch Deck = Tập hợp slide ngắn gọn (10–15 slide) giới thiệu dự án để thuyết phục nhà đầu tư."}, {"id": 86, "q": "Mục tiêu cốt lõi của một bài thuyết trình Pitch Deck trước nhà đầu tư là gì?", "opts": ["A. Giải thích từng dòng lệnh code lập trình vi điều khiển", "B. Thuyết phục nhà đầu tư về tiềm năng thương mại, tính khả thi tài chính và năng lực đội ngũ", "C. Báo cáo danh mục lỗi linh kiện trong quá trình thử nghiệm", "D. Chứng minh các công thức toán học lý thuyết phức tạp"], "ans": 1, "tip": "Mục tiêu Pitch Deck: Thuyết phục về tiềm năng thương mại, tính khả thi tài chính và năng lực đội ngũ."}, {"id": 87, "q": "Số lượng slide tiêu chuẩn khuyến nghị cho một bản Pitch Deck gọi vốn chuyên nghiệp là bao nhiêu?", "opts": ["A. Từ 30 đến 40 slide", "B. Từ 10 đến 15 slide", "C. Từ 50 đến 100 slide", "D. Chỉ duy nhất 1 slide"], "ans": 1, "tip": "Số lượng slide chuẩn của Pitch Deck = Từ 10 đến 15 slide."}, {"id": 88, "q": "Lưu ý quan trọng nhất đối với sinh viên kỹ thuật khi chuẩn bị nội dung Slide Pitch Deck là gì?", "opts": ["A. Giấu kín mô hình doanh thu và kế hoạch tài chính", "B. Đơn giản hóa kỹ thuật, dịch ngôn ngữ công nghệ sang ngôn ngữ giá trị thương mại và lợi ích khách hàng", "C. Chèn thật nhiều sơ đồ nguyên lý mạch điện phức tạp vào slide", "D. Viết thật nhiều chữ lý thuyết kỹ thuật dày đặc trên mỗi slide"], "ans": 1, "tip": "Đơn giản hóa kỹ thuật, dịch ngôn ngữ công nghệ sang lợi ích khách hàng & giá trị thương mại."}, {"id": 89, "q": "Slide 'Kế hoạch tài chính cơ bản' trong Pitch Deck cần trình bày thông tin trọng tâm nào?", "opts": ["A. Lịch sử giao dịch tài khoản cá nhân của nhóm trưởng", "B. Bảng thống kê chi tiết lương của từng nhân viên theo ngày", "C. Chi tiết từng hóa đơn mua linh kiện lẻ tại cửa hàng", "D. Ước lượng doanh thu, chi phí và lợi nhuận tiềm năng trong 1-3 năm có tính khả thi"], "ans": 3, "tip": "Slide tài chính cần trình bày ước lượng doanh thu, chi phí và lợi nhuận trong 1–3 năm."}, {"id": 90, "q": "Slide 'Lời kêu gọi đầu tư (Ask)' trong Pitch Deck bắt buộc phải có thông tin nào?", "opts": ["A. Lời hứa đảm bảo trả lại tiền gấp 10 lần sau 1 tuần", "B. Yêu cầu nhà đầu tư mua lại toàn bộ công ty ngay lập tức", "C. Số tiền vốn cụ thể cần huy động và mục đích sử dụng vốn minh bạch", "D. Yêu cầu nhà đầu tư cung cấp linh kiện miễn phí không điều kiện"], "ans": 2, "tip": "Slide Ask = Số tiền vốn cụ thể cần huy động + mục đích sử dụng vốn minh bạch."}, {"id": 91, "q": "Trong ví dụ thực chiến Pitch Deck ngành Tự động hóa, dự án 'Hệ thống tưới cây thông minh' đưa ra mô hình kinh doanh nào?", "opts": ["A. Bán phần mềm miễn phí và cho thuê đất nông nghiệp", "B. Bán cây giống kết hợp phân bón hữu cơ", "C. Thu phí theo số lít nước tưới hàng ngày", "D. Bán thiết bị (2 triệu VNĐ/bộ) + Dịch vụ bảo trì/nâng cấp phần mềm (200.000 VNĐ/năm)"], "ans": 3, "tip": "Tưới cây thông minh: Bán thiết bị (2 triệu/bộ) + Bảo trì/nâng cấp phần mềm (200.000/năm)."}, {"id": 92, "q": "Trong ví dụ thực chiến Pitch Deck ngành Điện - Điện tử, điểm nhấn công nghệ của dự án 'Bộ sạc pin mặt trời cho xe máy điện' là gì?", "opts": ["A. Động cơ đốt trong dung tích 150cc", "B. Cảm biến nhận diện khuôn mặt người lái xe", "C. Tấm pin 200W kết hợp mạch DC-DC hiệu suất 92% giúp giảm 20% tiền điện sạc", "D. Bộ phát sóng Wi-Fi miễn phí ngoài trời"], "ans": 2, "tip": "Sạc mặt trời xe máy điện: Tấm pin 200W + mạch DC-DC hiệu suất 92% + giảm 20% tiền điện."}, {"id": 93, "q": "Nguyên lý 'Kiềng 3 chân' trong kỹ năng gọi vốn thuyết phục nhà đầu tư gồm 3 yếu tố nào?", "opts": ["A. Nói ít (Less is More) - Truyền tải nhiều (Show, Don't Tell) - Thuyết phục mạnh (Strong Hook)", "B. Thuyết trình tiếng Anh - Bỏ qua Q&A - Yêu cầu rót vốn ngay", "C. Nói thật nhiều - Giấu số liệu - Ép buộc đầu tư", "D. Đọc lại slide - Dùng thuật ngữ khó - Tranh luận gay gắt"], "ans": 0, "tip": "Kiềng 3 chân: Nói ít (Less is More) - Truyền tải nhiều (Show, Don't Tell) - Thuyết phục mạnh (Strong Hook)."}, {"id": 94, "q": "Kỹ thuật 'Storytelling (Kể chuyện)' được ứng dụng hiệu quả như thế nào trong mở đầu bài thuyết trình gọi vốn?", "opts": ["A. Đọc bảng cân đối tài chính từ dòng đầu tiên", "B. Liệt kê ngay lập tức danh mục 50 linh kiện trong mạch", "C. Kể một câu chuyện cổ tích không liên quan đến sản phẩm", "D. Bắt đầu bằng một câu chuyện thực tế về 'nỗi đau' của một người dùng cụ thể để tạo sự đồng cảm và tính cấp thiết"], "ans": 3, "tip": "Storytelling = Kể câu chuyện thực tế về 'nỗi đau' của một người dùng cụ thể."}, {"id": 95, "q": "Trong hoạt động 'Hội đồng mô phỏng thực chiến (Mock Pitching)', thời lượng trình bày và Q&A chuẩn cho mỗi nhóm là bao nhiêu?", "opts": ["A. 7–10 phút thuyết trình + 5 phút trả lời phản biện Q&A (Tổng 12-15 phút)", "B. 30 phút Q&A trước rồi mới thuyết trình 5 phút", "C. 1 phút thuyết trình và không có Q&A", "D. 60 phút thuyết trình + 30 phút Q&A"], "ans": 0, "tip": "Mock Pitching chuẩn = 7–10 phút thuyết trình + 5 phút Q&A (Tổng 12–15 phút)."}, {"id": 96, "q": "Hội đồng mô phỏng đóng vai nhà đầu tư thường chất vấn phản biện dự án trên 3 góc độ cốt lõi nào?", "opts": ["A. Mỹ thuật - Âm nhạc - Văn học", "B. Kỹ thuật (khả thi?) – Tài chính (sinh lời?) – Thương mại (ai mua, khác gì đối thủ?)", "C. Chính trị - Ngoại giao - Địa lý", "D. Lịch sử - Thể thao - Thời trang"], "ans": 1, "tip": "3 góc độ chất vấn: Kỹ thuật (khả thi?) – Tài chính (sinh lời?) – Thương mại (ai mua?)."}, {"id": 97, "q": "Trong phiên Mock Pitching trên lớp, các thành viên trong nhóm sinh viên nên phân công luân phiên 3 vai trò nào?", "opts": ["A. Người thuyết trình chính - Người trả lời Q&A - Người hỗ trợ kỹ thuật/demo", "B. Người nói - Người ngủ - Người quay phim", "C. 3 người cùng tranh nhau nói một lúc", "D. Trưởng nhóm làm hết - Các thành viên đứng im"], "ans": 0, "tip": "3 vai trò nhóm SV: Người thuyết trình chính - Người trả lời Q&A - Người hỗ trợ kỹ thuật/demo."}, {"id": 98, "q": "Khi nhận câu hỏi phản biện khó từ Hội đồng: 'Nếu cảm biến bị hỏng thì hệ thống của bạn xử lý thế nào?', cách trả lời nào thể hiện đúng năng lực kỹ sư?", "opts": ["A. Giữ bình tĩnh, phân tích nguyên nhân kỹ thuật và đề xuất giải pháp dự phòng (fail-safe) hoặc thuật toán cảnh báo sự cố", "B. Thừa nhận dự án hoàn toàn thất bại và bỏ về chỗ", "C. Bác bỏ câu hỏi và khẳng định cảm biến của mình không bao giờ hỏng", "D. Đổ lỗi cho giảng viên hướng dẫn không dạy phần này"], "ans": 0, "tip": "Giữ bình tĩnh, phân tích nguyên nhân kỹ thuật và đề xuất giải pháp dự phòng (fail-safe)."}, {"id": 99, "q": "Ý nghĩa quan trọng nhất của việc viết 'Bản tự đánh giá nhóm' ngay sau buổi Mock Pitching là gì?", "opts": ["A. Để hủy bỏ toàn bộ dự án đã làm", "B. Để đổ lỗi cho thành viên làm không tốt", "C. Để đối phó lấy điểm cộng từ giảng viên", "D. Giúp nhóm nhìn nhận lại điểm làm tốt, nhận diện các điểm yếu về kỹ thuật tài chính để tinh chỉnh dự án trước khi gọi vốn thật"], "ans": 3, "tip": "Tự đánh giá nhóm giúp nhìn nhận điểm tốt, nhận diện điểm yếu để tinh chỉnh dự án."}, {"id": 100, "q": "Đánh giá thông điệp kết luận xuyên suốt học phần Thực hành Dự án Khởi nghiệp: 'Kỹ sư giỏi tạo ra sản phẩm tốt. Nhà khởi nghiệp kỹ thuật xuất sắc...'", "opts": ["A. ...chờ đợi nhà nước đến mua lại bằng sáng chế.", "B. ...bán sản phẩm với giá đắt nhất có thể để làm giàu cá nhân.", "C. ...chỉ cần cất sản phẩm vào trong tủ kính phòng thí nghiệm.", "D. ...biến sản phẩm tốt đó thành một mô hình kinh doanh thay đổi xã hội."], "ans": 3, "tip": "Câu kết: '...biến sản phẩm tốt đó thành một mô hình kinh doanh thay đổi xã hội.'"}];
+
+    const CHAPTERS = {
+      1: "CHƯƠNG 1: TỔNG QUAN SÁNG TẠO & KHỞI NGHIỆP KỸ THUẬT (CÂU 1 – CÂU 24)",
+      25: "CHƯƠNG 2: TƯ DUY SÁNG TẠO, PHẢN BIỆN & CÔNG CỤ THIẾT KẾ (CÂU 25 – CÂU 50)",
+      51: "CHƯƠNG 3: THỊ TRƯỜNG, MÔ HÌNH CANVAS & TÀI CHÍNH (CÂU 51 – CÂU 75)",
+      76: "CHƯƠNG 4: TRIỂN KHAI DỰ ÁN, RACI & PITCH DECK GỌI VỐN (CÂU 76 – CÂU 100)"
+    };
+
+    let mode = 'practice'; // 'practice' | 'study'
+    let onlyWrong = false;
+    let userAnswers = JSON.parse(localStorage.getItem('knkt_2026_ans') || '{}');
+
+    function saveProgress() {
+      localStorage.setItem('knkt_2026_ans', JSON.stringify(userAnswers));
+    }
+
+    function setMode(newMode) {
+      mode = newMode;
+      document.getElementById('modePractice').classList.toggle('active', mode === 'practice');
+      document.getElementById('modeStudy').classList.toggle('active', mode === 'study');
+      render();
+    }
+
+    function toggleWrongFilter() {
+      onlyWrong = !onlyWrong;
+      document.getElementById('filterWrong').classList.toggle('active', onlyWrong);
+      render();
+    }
+
+    function resetProgress() {
+      if (!confirm('Xóa toàn bộ lịch sử chọn để làm lại từ Câu 1?')) return;
+      userAnswers = {};
+      saveProgress();
+      onlyWrong = false;
+      document.getElementById('filterWrong').classList.remove('active');
+      render();
+    }
+
+    function selectOption(qId, optIdx) {
+      if (mode === 'study') return;
+      userAnswers[qId] = optIdx;
+      saveProgress();
+      updateStatsAndNav();
+      // Re-render only this card for smooth UX
+      const card = document.getElementById('q-' + qId);
+      if (card) {
+        const qObj = QUESTIONS.find(x => x.id === qId);
+        card.outerHTML = buildCardHTML(qObj);
+      }
+    }
+
+    function buildCardHTML(item) {
+      const picked = userAnswers[item.id];
+      const hasPicked = picked !== undefined;
+      const showAnswer = (mode === 'study') || hasPicked;
+
+      const optsHTML = item.opts.map((optText, idx) => {
+        let cls = 'opt-btn';
+        if (showAnswer) {
+          if (idx === item.ans) cls += ' correct';
+          else if (hasPicked && idx === picked && picked !== item.ans) cls += ' wrong';
+        }
+        return `<button class="${cls}" onclick="selectOption(${item.id}, ${idx})">${optText}</button>`;
+      }).join('');
+
+      const letters = ['A', 'B', 'C', 'D'];
+      const tipClass = showAnswer ? 'tip-box show' : 'tip-box';
+
+      return `
+        <div class="q-card" id="q-${item.id}">
+          <div class="q-title"><span class="q-num">Câu ${item.id}:</span> ${item.q}</div>
+          <div class="options">${optsHTML}</div>
+          <div class="${tipClass}">
+            <strong>Đáp án đúng: ${letters[item.ans]}</strong> — Mẹo nhớ: ${item.tip}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateStatsAndNav() {
+      let correctCount = 0;
+      let wrongCount = 0;
+      const navHTML = QUESTIONS.map(item => {
+        const picked = userAnswers[item.id];
+        let cls = 'nav-item';
+        if (picked !== undefined) {
+          if (picked === item.ans) {
+            correctCount++;
+            cls += ' done-ok';
+          } else {
+            wrongCount++;
+            cls += ' done-err';
+          }
+        }
+        return `<a href="#q-${item.id}" class="${cls}">${item.id}</a>`;
+      }).join('');
+
+      document.getElementById('navGrid').innerHTML = navHTML;
+      document.getElementById('statCorrect').textContent = `Đúng: ${correctCount}`;
+      document.getElementById('statWrong').textContent = `Sai: ${wrongCount}`;
+    }
+
+    function render() {
+      const kw = document.getElementById('searchInput').value.trim().toLowerCase();
+      const container = document.getElementById('quizContainer');
+      let html = '';
+
+      QUESTIONS.forEach(item => {
+        if (CHAPTERS[item.id] && !kw && !onlyWrong) {
+          html += `<div class="chapter-banner">${CHAPTERS[item.id]}</div>`;
+        }
+        if (onlyWrong) {
+          const picked = userAnswers[item.id];
+          if (picked === undefined || picked === item.ans) return;
+        }
+        if (kw) {
+          const haystack = (item.q + ' ' + item.opts.join(' ') + ' ' + item.tip).toLowerCase();
+          if (!haystack.includes(kw)) return;
+        }
+        html += buildCardHTML(item);
+      });
+
+      if (!html) {
+        html = `<div class="q-card" style="text-align:center;color:#64748b;">Không có câu hỏi nào khớp với bộ lọc hiện tại.</div>`;
+      }
+      container.innerHTML = html;
+      updateStatsAndNav();
+    }
+
+    render();
+  </script>
+</body>
+</html>
